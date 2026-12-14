@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preview da Imagem - FCM</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #2B2B2B;
+      color: #f1f1f1;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 720px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .card h1 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #eba3de;
+    }
+
+    .image-box {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #1e1e1e;
+      margin-bottom: 16px;
+    }
+
+    .image-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .btn {
+      background-color: #eba3de;
+      color: #1e1e1e;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover {
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Preview da Imagem (Notificação Firebase)</h1>
+    
+    <div class="image-box">
+      <!-- Substitua pelo nome/caminho exato da sua imagem -->
+      <img id="target-img" src="Tabela512X512.png" alt="Imagem da Notificação">
+    </div>
+
+    <button class="btn" onclick="copiarUrl()">Copiar URL da Imagem</button>
+  </div>
+
+  <script>
+    function copiarUrl() {
+      const img = document.getElementById('target-img');
+      navigator.clipboard.writeText(img.src).then(() => {
+        const btn = document.querySelector('.btn');
+        const textoOriginal = btn.textContent;
+        btn.textContent = 'URL Copiada!';
+        setTimeout(() => btn.textContent = textoOriginal, 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>
